@@ -441,6 +441,21 @@ async function startTimer(){
 
     if(timerId) return;
 
+    try{
+
+        await initAudio();
+
+        alert("AudioContext=" + audioCtx.state);
+
+        buzzer();
+
+        speak("Start");
+
+    }catch(e){
+
+        alert("Error: " + e);
+    }
+
     localStorage.setItem("readySec", getReady());
     localStorage.setItem("workSec", getWork());
     localStorage.setItem("restSec", getRest());
