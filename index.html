@@ -413,7 +413,9 @@ function startTimer(){
 
     initAudio();
     buzzer();
-    speak("Ready");
+    if(phase === "READY"){
+        speak("Ready");
+    }
 
     localStorage.setItem("readySec", getReady());
     localStorage.setItem("workSec", getWork());
